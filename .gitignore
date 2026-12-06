@@ -1,0 +1,13 @@
+node_modules/
+dist/
+reports/
+.env
+*.log
+.DS_Store
+
+# Any stray env copies (keep the template)
+*.env
+!.env.example
+
+# Local scratch
+_to_delete/

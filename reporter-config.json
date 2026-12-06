@@ -1,0 +1,15 @@
+{
+  "reporterEnabled": "spec, mochawesome, mocha-junit-reporter",
+  "mochawesomeReporterOptions": {
+    "reportDir": "reports/html",
+    "reportFilename": "luxlimo-report",
+    "charts": true,
+    "embeddedScreenshots": true,
+    "inlineAssets": true
+  },
+  "mochaJunitReporterReporterOptions": {
+    "mochaFile": "reports/junit/results-[hash].xml",
+    "testsuitesTitle": "Lux Limo QA",
+    "outputs": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  // Run and Debug panel (Ctrl+Shift+D). Breakpoints in .ts files work in all of these.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Smoke tests (watch browser)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
+      "args": ["--grep", "@smoke", "--reporter", "spec"],
+      "env": { "HEADLESS": "false" },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Current test file (watch browser)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
+      "args": ["${file}", "--reporter", "spec"],
+      "env": { "HEADLESS": "false" },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "All tests (headless, HTML report)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
+      "env": { "HEADLESS": "true" },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Smoke tests on mobile size (watch browser)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
+      "args": ["--grep", "@smoke", "--reporter", "spec"],
+      "env": { "HEADLESS": "false", "DEVICE": "mobile" },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

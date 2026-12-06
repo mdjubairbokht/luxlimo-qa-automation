@@ -1,0 +1,21 @@
+{
+  // TypeScript from the project, not VS Code's bundled version
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.eol": "\n",
+  "files.exclude": { "**/node_modules": true, "_to_delete": true },
+  "search.exclude": { "reports": true, "package-lock.json": true },
+
+  // Testing sidebar (Mocha Test Explorer): run or debug any single test with one click
+  "mochaExplorer.configFile": ".mocharc.cjs",
+  "mochaExplorer.files": "test/**/*.spec.ts",
+  "mochaExplorer.require": ["ts-node/register", "src/core/hooks.ts"],
+  "mochaExplorer.nodeArgv": ["--no-experimental-strip-types"],
+  "mochaExplorer.timeout": 90000,
+  "mochaExplorer.env": {
+    "HEADLESS": "false",
+    "REPORTER": "spec"
+  },
+  "testExplorer.useNativeTesting": true
+}

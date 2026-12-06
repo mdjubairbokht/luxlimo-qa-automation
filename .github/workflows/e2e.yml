@@ -1,0 +1,82 @@
+name: Lux Limo QA (Selenium)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 10 * * *'          # daily 10:17 UTC (≈ 5:17 AM New York)
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Tag to run (@smoke, @regression, @e2e, or empty for all)'
+        default: '@smoke'
+        required: false
+      browser:
+        description: 'Browser'
+        type: choice
+        options: [chrome, firefox, edge]
+        default: chrome
+      base_url:
+        description: 'Site under test'
+        default: 'https://luxlimotrans.com'
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, mobile]
+    env:
+      BASE_URL: ${{ github.event.inputs.base_url || 'https://luxlimotrans.com' }}
+      BROWSER: ${{ github.event.inputs.browser || 'chrome' }}
+      DEVICE: ${{ matrix.device }}
+      HEADLESS: 'true'
+      SUITE: ${{ github.event.inputs.suite || '@smoke' }}
+      ALLOW_SUBMIT: 'false'
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Chrome
+        if: env.BROWSER == 'chrome'
+        uses: browser-actions/setup-chrome@v1
+      - name: Install Firefox
+        if: env.BROWSER == 'firefox'
+        uses: browser-actions/setup-firefox@v1
+      - name: Install Edge
+        if: env.BROWSER == 'edge'
+        uses: browser-actions/setup-edge@v1
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Run tests
+        run: npx mocha ${SUITE:+--grep "$SUITE"} --reporter mocha-multi-reporters --reporter-options configFile=reporter-config.json
+
+      - name: Publish test summary
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: 'reports/junit/*.xml'
+          check_name: 'Selenium results (${{ matrix.device }})'
+
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-${{ env.BROWSER }}-${{ matrix.device }}
+          path: reports/
+          retention-days: 14

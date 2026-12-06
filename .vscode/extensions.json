@@ -1,0 +1,10 @@
+{
+  // VS Code offers to install these when the folder is opened.
+  "recommendations": [
+    "hbenl.vscode-mocha-test-adapter",
+    "github.vscode-github-actions",
+    "mikestead.dotenv",
+    "esbenp.prettier-vscode",
+    "editorconfig.editorconfig"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  // Terminal → Run Task (or Ctrl+Shift+P → "Tasks: Run Task")
+  "version": "2.0.0",
+  // On Windows, run tasks in Command Prompt so PowerShell's script policy can't block npm.
+  "windows": { "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } } },
+  "tasks": [
+    { "label": "Install dependencies", "type": "shell", "command": "npm install", "problemMatcher": [] },
+    { "label": "Type-check", "type": "npm", "script": "build", "problemMatcher": ["$tsc"], "group": "build" },
+    { "label": "Smoke tests (headless)", "type": "npm", "script": "test:smoke", "problemMatcher": [], "group": { "kind": "test", "isDefault": true } },
+    { "label": "Smoke tests (watch browser)", "type": "npm", "script": "test:headed", "problemMatcher": [], "group": "test" },
+    { "label": "Smoke tests (mobile)", "type": "npm", "script": "test:mobile", "problemMatcher": [], "group": "test" },
+    { "label": "All tests + CI reports", "type": "npm", "script": "test:ci", "problemMatcher": [], "group": "test" },
+    {
+      "label": "Open HTML report",
+      "type": "shell",
+      "command": "start reports/html/luxlimo-report.html",
+      "osx": { "command": "open reports/html/luxlimo-report.html" },
+      "linux": { "command": "xdg-open reports/html/luxlimo-report.html" },
+      "problemMatcher": []
+    }
+  ]
+}
