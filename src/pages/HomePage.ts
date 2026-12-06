@@ -17,6 +17,7 @@ const S = {
     // Tabs moved out of form.bsw-card into .bsw-toggle-dock on 2026-12-06; search the whole widget.
     By.xpath(`//div[contains(@class,"booking-search-widget")]//button[normalize-space(.)=${JSON.stringify(name)}]`),
   viewOptions: By.css('form.bsw-card button[type="submit"]'),
+  widgetErrorField: By.css('form.bsw-card .bsw-field.has-error'),
   whatsApp: By.css('a[href^="https://wa.me/"]'),
 };
 
@@ -73,6 +74,23 @@ export class HomePage extends BasePage {
       tabs,
       submit: await this.text(S.viewOptions),
     };
+  }
+
+  /** Clicks "View options" on the booking widget. */
+  async submitWidget(): Promise<void> {
+    await this.waitForVisibleCount(S.widgetPickup, 2);
+    await this.click(S.viewOptions);
+  }
+
+  /** data-field names of widget fields currently flagged with an error (e.g. ["pickup","dropoff"]). */
+  async widgetErrorFields(timeout = 5000): Promise<string[]> {
+    const fields: string[] = [];
+    await this.d.wait(async () => {
+      fields.length = 0;
+      for (const f of await this.findAll(S.widgetErrorField)) fields.push((await f.getAttribute('data-field')) ?? '?');
+      return fields.length > 0;
+    }, timeout).catch(() => undefined);
+    return fields;
   }
 
   async hasWhatsAppButton(): Promise<boolean> {

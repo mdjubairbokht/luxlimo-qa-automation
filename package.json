@@ -2,7 +2,7 @@
   "name": "luxlimo-qa-automation",
   "version": "1.0.0",
   "private": true,
-  "description": "End-to-end QA automation for https://luxlimotrans.com — Selenium WebDriver + TypeScript + Mocha",
+  "description": "End-to-end QA automation for https://luxlimotrans.com \u2014 Selenium WebDriver + TypeScript + Mocha",
   "scripts": {
     "build": "tsc --noEmit",
     "lint:types": "tsc --noEmit",
@@ -10,6 +10,9 @@
     "test:smoke": "mocha --grep @smoke",
     "test:regression": "mocha --grep @regression",
     "test:e2e": "mocha --grep @e2e",
+    "test:e2e:headed": "cross-env HEADLESS=false mocha --grep @e2e",
+    "test:regression:headed": "cross-env HEADLESS=false mocha --grep @regression",
+    "test:all": "mocha",
     "test:headed": "cross-env HEADLESS=false mocha --grep @smoke",
     "test:firefox": "cross-env BROWSER=firefox mocha --grep @smoke",
     "test:edge": "cross-env BROWSER=edge mocha --grep @smoke",
