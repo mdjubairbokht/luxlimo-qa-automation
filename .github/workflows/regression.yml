@@ -1,0 +1,56 @@
+name: Nightly regression
+
+on:
+  schedule:
+    - cron: '41 11 * * *'          # daily 11:41 UTC (≈ 6:41 AM New York)
+  workflow_dispatch:
+
+concurrency:
+  group: regression
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, mobile]
+    env:
+      BASE_URL: https://luxlimotrans.com
+      BROWSER: chrome
+      DEVICE: ${{ matrix.device }}
+      HEADLESS: 'true'
+      ALLOW_SUBMIT: 'false'
+      RETRIES: '1'                   # one retry for network blips on the live site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: browser-actions/setup-chrome@v1
+      - run: npm ci
+      - run: npm run build
+
+      # All @regression tests except @bug ones (those fail on purpose until the site is fixed).
+      - name: Run regression suite
+        run: >
+          npx mocha --grep "^(?!.*@bug).*@regression"
+          --reporter mocha-multi-reporters --reporter-options configFile=reporter-config.json
+
+      - name: Publish test summary
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: 'reports/junit/*.xml'
+          check_name: 'Regression results (${{ matrix.device }})'
+
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-report-${{ matrix.device }}
+          path: reports/
+          retention-days: 14
