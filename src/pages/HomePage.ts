@@ -18,6 +18,7 @@ const S = {
     By.xpath(`//div[contains(@class,"booking-search-widget")]//button[normalize-space(.)=${JSON.stringify(name)}]`),
   viewOptions: By.css('form.bsw-card button[type="submit"]'),
   widgetErrorField: By.css('form.bsw-card .bsw-field.has-error'),
+  mobileMenuLink: (name: string) => By.xpath(`//*[@id="mobileOverlay"]//a[normalize-space(.)=${JSON.stringify(name)}]`),
   whatsApp: By.css('a[href^="https://wa.me/"]'),
 };
 
@@ -74,6 +75,19 @@ export class HomePage extends BasePage {
       tabs,
       submit: await this.text(S.viewOptions),
     };
+  }
+
+  /** Opens the mobile hamburger menu and waits for the overlay. */
+  async openMobileMenu(): Promise<void> {
+    await this.click(S.hamburger);
+    await this.d.wait(async () => /\bmenu-open\b/.test((await this.d.executeScript<string>('return document.body.className')) ?? ''),
+      5000, 'mobile menu did not open');
+  }
+
+  /** Clicks an item inside the open mobile menu overlay. */
+  async clickMobileMenu(name: (typeof MAIN_MENU)[number]): Promise<void> {
+    await this.click(S.mobileMenuLink(name));
+    await this.waitForPageReady();
   }
 
   /** Clicks "View options" on the booking widget. */
