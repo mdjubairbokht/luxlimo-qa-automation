@@ -11,3 +11,6 @@ reports/
 
 # Local scratch
 _to_delete/
+
+# Unzipped update packs
+github-updates/
