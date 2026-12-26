@@ -6,13 +6,13 @@
 ![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?logo=selenium&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-End-to-end UI automation for https://luxlimotrans.com using **Selenium WebDriver 4**, **TypeScript**, **Mocha + Chai**, the **Page Object Model**, and CI on **GitHub Actions** and **Jenkins**.
+End-to-end UI automation for https://luxlimotrans.com using **Selenium WebDriver 4**, **TypeScript**, **Mocha + Chai**, the **Page Object Model**, and CI/CD on **GitHub Actions** and **Jenkins**.
 
 **56 automated tests** across smoke, regression, end-to-end booking journeys, links, responsive layout, fleet data, SEO/accessibility and security checks — on desktop and mobile Chrome, with Firefox and Edge support.
 
 ## Highlights
 
-- **38 real defects found** on the live site — 3 Critical, 5 High — including a $0.00 total on booking confirmations and passenger capacities that differ between the fleet pages and the booking wizard. Full log: [docs/BUGS-FOUND.md](docs/BUGS-FOUND.md).
+- **38 real defects found** on the live site — 3 Critical, 5 High — including a $32050.00 total on booking confirmations and passenger capacities that differ between the fleet pages and the booking wizard. Full log: [docs/BUGS-FOUND.md](docs/BUGS-FOUND.md).
 - **56 automated tests** in 8 suites, on desktop and mobile, with screenshots embedded in the HTML report on failure.
 - **Caught live site changes the day they happened** (address fields → `<textarea>`, booking tabs moved) and was updated in the page objects only.
 - **CI on every push + nightly regression** in GitHub Actions, plus a parameterised Jenkins pipeline.
@@ -177,7 +177,7 @@ git push
 
 Never commit `.env` — it's ignored by `.gitignore`. Put passwords in **Settings → Secrets and variables → Actions** instead.
 
-## Notes
+## Notes 
 
 - The site shows a full-screen limo loader for ~1.4 s; `BasePage.waitForPageReady()` waits for it.
 - Forms use a slider puzzle (anti-bot). Automated submission is intentionally not attempted on production; login/sign-up and `@submit` tests need a staging site with the puzzle disabled for test accounts.
